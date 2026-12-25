@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/button-link";
 import { ScoreSliders } from "@/components/score-sliders";
 import { SetupScreen } from "@/components/setup-screen";
 
@@ -15,9 +14,6 @@ export default function RatePage() {
       text="Slide to a number from 1 to 10. This is how it feels to you, not how it looks to anyone else."
     >
       <ScoreSliders />
-      <div>
-        <ButtonLink href="/focus">Choose my two areas</ButtonLink>
-      </div>
     </SetupScreen>
   );
 }

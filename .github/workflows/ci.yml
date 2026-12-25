@@ -21,7 +21,6 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      # Passes while there are no Vitest tests, and runs them once there are.
       - run: npm test
       - run: npx playwright install --with-deps chromium
       # Playwright makes the production build itself before testing it.

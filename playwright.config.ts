@@ -1,12 +1,16 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const PORT = 3100;
+
 export default defineConfig({
   testDir: "./e2e",
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: `http://localhost:${PORT}`,
+    locale: "en-GB",
+    timezoneId: "Europe/London",
     trace: "on-first-retry",
   },
   projects: [
@@ -20,12 +24,11 @@ export default defineConfig({
       },
     },
   ],
-  // Tests run against the production build, the same as visitors get.
-  // On your own machine, a server already running on port 3000 is reused.
+  // Tests run against a fresh production build, the same as visitors get. They
+  // use their own port, so `npm run dev` can stay open on port 3000.
   webServer: {
-    command: "npm run build && npm run start",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
+    command: `npm run build && npm run start -- --port ${PORT}`,
+    url: `http://localhost:${PORT}`,
     timeout: 120_000,
   },
 });

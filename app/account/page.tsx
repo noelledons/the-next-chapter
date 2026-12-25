@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { SavedAnswers } from "@/components/saved-answers";
 import { SetupScreen } from "@/components/setup-screen";
 
-export const metadata: Metadata = { title: "Coming next" };
+const heading = "Your answers are saved on this device";
 
-// Placeholder until stage 2.
+export const metadata: Metadata = { title: heading };
+
 export default function AccountPage() {
-  return <SetupScreen heading="Coming next" />;
+  return (
+    <SetupScreen heading={heading}>
+      <SavedAnswers />
+    </SetupScreen>
+  );
 }

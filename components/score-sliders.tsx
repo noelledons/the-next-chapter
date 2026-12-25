@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { AREAS, type Area, type AreaId } from "@/lib/areas";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/button";
+import type { Scores } from "@/lib/answers";
+import { AREAS, type Area } from "@/lib/areas";
+import { updateAnswers, useAnswers } from "@/lib/use-answers";
 
-const START_SCORES: Record<AreaId, number> = {
+const START_SCORES: Scores = {
   career: 5,
   wellbeing: 5,
   faith: 5,
@@ -12,21 +15,38 @@ const START_SCORES: Record<AreaId, number> = {
 };
 
 export function ScoreSliders() {
-  const [scores, setScores] = useState(START_SCORES);
+  const router = useRouter();
+  // Until something is saved, every slider starts at 5.
+  const scores = useAnswers()?.scores ?? START_SCORES;
+
+  function saveScores(newScores: Scores) {
+    updateAnswers((current) => ({ ...current, scores: newScores }));
+  }
 
   return (
-    <div>
-      {AREAS.map((area) => (
-        <ScoreRow
-          key={area.id}
-          area={area}
-          score={scores[area.id]}
-          onChange={(score) =>
-            setScores((current) => ({ ...current, [area.id]: score }))
-          }
-        />
-      ))}
-    </div>
+    <>
+      <div>
+        {AREAS.map((area) => (
+          <ScoreRow
+            key={area.id}
+            area={area}
+            score={scores[area.id]}
+            onChange={(score) => saveScores({ ...scores, [area.id]: score })}
+          />
+        ))}
+      </div>
+      <div>
+        <Button
+          onClick={() => {
+            // Saves the scores even if every slider was left at 5.
+            saveScores(scores);
+            router.push("/focus");
+          }}
+        >
+          Choose my two areas
+        </Button>
+      </div>
+    </>
   );
 }
 
