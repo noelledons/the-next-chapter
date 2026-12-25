@@ -1,4 +1,4 @@
-export function PathIllustration({ className }: { className?: string }) {
+export const PathIllustration = ({ className }: { className?: string }) => {
   return (
     <svg
       className={className}
@@ -68,4 +68,4 @@ export function PathIllustration({ className }: { className?: string }) {
       </g>
     </svg>
   );
-}
+};

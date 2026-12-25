@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/button";
-import { ToggleCard } from "@/components/toggle-card";
+import { Button } from "@/components/Button/Button";
+import { ToggleCard } from "@/components/ToggleCard/ToggleCard";
 import {
   longDate,
   resolveStartDate,
@@ -12,7 +12,7 @@ import {
 } from "@/lib/dates";
 import { updateAnswers, useAnswersFor, useToday } from "@/lib/use-answers";
 
-export function StartDatePicker() {
+export const StartDatePicker = () => {
   const router = useRouter();
   const answers = useAnswersFor("/start");
   const today = useToday();
@@ -21,9 +21,9 @@ export function StartDatePicker() {
 
   const chosen = resolveStartDate(answers.startDate, today);
 
-  function saveStartDate(startDate: string) {
+  const saveStartDate = (startDate: string) => {
     updateAnswers((current) => ({ ...current, startDate }));
-  }
+  };
 
   return (
     <>
@@ -51,7 +51,7 @@ export function StartDatePicker() {
           onClick={() => {
             // Saves today if no other day was tapped.
             saveStartDate(chosen);
-            router.push("/account");
+            router.push("/calendar");
           }}
         >
           Create my calendar
@@ -59,4 +59,4 @@ export function StartDatePicker() {
       </div>
     </>
   );
-}
+};

@@ -5,51 +5,54 @@
 
 export const START_WINDOW_DAYS = 7;
 
-export function toDateString(date: Date): string {
+export const toDateString = (date: Date): string => {
   const year = String(date.getFullYear()).padStart(4, "0");
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
-}
+};
 
-function toLocalDate(dateString: string, daysLater = 0): Date {
+const toLocalDate = (dateString: string, daysLater = 0): Date => {
   const [year, month, day] = dateString.split("-").map(Number);
   // Date rolls over month and year ends for us: 32 January becomes 1 February.
   // Adding to the day, not adding 24 hours, keeps clock changes out of it.
   return new Date(year, month - 1, day + daysLater);
-}
+};
 
 // Today and the next six days.
-export function startWindow(today: string): string[] {
+export const startWindow = (today: string): string[] => {
   return Array.from({ length: START_WINDOW_DAYS }, (_, daysLater) =>
     toDateString(toLocalDate(today, daysLater)),
   );
-}
+};
 
-export function isInStartWindow(date: string, today: string): boolean {
+export const isInStartWindow = (date: string, today: string): boolean => {
   return startWindow(today).includes(date);
-}
+};
 
 // The saved date if it can still be used, otherwise today.
-export function resolveStartDate(saved: string | null, today: string): string {
+export const resolveStartDate = (
+  saved: string | null,
+  today: string,
+): string => {
   return saved !== null && isInStartWindow(saved, today) ? saved : today;
-}
+};
 
-function format(date: string, options: Intl.DateTimeFormatOptions): string {
+const format = (date: string, options: Intl.DateTimeFormatOptions): string => {
   return new Intl.DateTimeFormat("en-GB", options).format(toLocalDate(date));
-}
+};
 
 // "Monday"
-export function weekdayName(date: string): string {
+export const weekdayName = (date: string): string => {
   return format(date, { weekday: "long" });
-}
+};
 
 // "4 Jan"
-export function shortDate(date: string): string {
+export const shortDate = (date: string): string => {
   return format(date, { day: "numeric", month: "short" });
-}
+};
 
 // "Monday 4 January"
-export function longDate(date: string): string {
+export const longDate = (date: string): string => {
   return `${weekdayName(date)} ${format(date, { day: "numeric", month: "long" })}`;
-}
+};

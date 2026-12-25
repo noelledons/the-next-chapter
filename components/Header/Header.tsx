@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 // `children` is whatever belongs on the right: a link, the progress bars or nothing.
-export function Header({ children }: { children?: ReactNode }) {
+export const Header = ({ children }: { children?: ReactNode }) => {
   return (
     <header className="page-gutter relative z-10 flex min-h-[68px] flex-wrap items-center justify-between gap-x-6 py-3">
       <Link
@@ -14,4 +14,4 @@ export function Header({ children }: { children?: ReactNode }) {
       {children}
     </header>
   );
-}
+};

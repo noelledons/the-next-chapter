@@ -27,31 +27,31 @@ let unsaved: string | null = null;
 let lastText: string | null = null;
 let lastAnswers: Answers = EMPTY_ANSWERS;
 
-function readText(): string | null {
+const readText = (): string | null => {
   if (unsaved !== null) return unsaved;
   try {
     return localStorage.getItem(STORAGE_KEY);
   } catch {
     return null;
   }
-}
+};
 
 // React compares the result by identity, so the same saved text must give back
 // the same object.
-function getAnswers(): Answers {
+const getAnswers = (): Answers => {
   const text = readText();
   if (text !== lastText) {
     lastText = text;
     lastAnswers = parseSavedAnswers(text);
   }
   return lastAnswers;
-}
+};
 
-function tellListeners() {
+const tellListeners = () => {
   listeners.forEach((listener) => listener());
-}
+};
 
-export function updateAnswers(change: (current: Answers) => Answers) {
+export const updateAnswers = (change: (current: Answers) => Answers) => {
   const text = JSON.stringify(change(getAnswers()));
   try {
     localStorage.setItem(STORAGE_KEY, text);
@@ -60,9 +60,9 @@ export function updateAnswers(change: (current: Answers) => Answers) {
     unsaved = text;
   }
   tellListeners();
-}
+};
 
-export function clearAnswers() {
+export const clearAnswers = () => {
   unsaved = null;
   try {
     localStorage.removeItem(STORAGE_KEY);
@@ -70,9 +70,9 @@ export function clearAnswers() {
     // Storage is blocked, so there was nothing saved to remove.
   }
   tellListeners();
-}
+};
 
-function subscribeToAnswers(listener: () => void) {
+const subscribeToAnswers = (listener: () => void) => {
   listeners.add(listener);
   // The browser sends "storage" when another tab changes the answers.
   window.addEventListener("storage", listener);
@@ -80,13 +80,13 @@ function subscribeToAnswers(listener: () => void) {
     listeners.delete(listener);
     window.removeEventListener("storage", listener);
   };
-}
+};
 
 // Checks the date again when someone returns to a tab left open overnight.
-function subscribeToToday(listener: () => void) {
+const subscribeToToday = (listener: () => void) => {
   document.addEventListener("visibilitychange", listener);
   return () => document.removeEventListener("visibilitychange", listener);
-}
+};
 
 const getToday = () => toDateString(new Date());
 
@@ -94,25 +94,25 @@ const getToday = () => toDateString(new Date());
 // there and for the first browser render, so the two outputs match.
 const unknownOnServer = () => null;
 
-export function useAnswers(): Answers | null {
+export const useAnswers = (): Answers | null => {
   return useSyncExternalStore<Answers | null>(
     subscribeToAnswers,
     getAnswers,
     unknownOnServer,
   );
-}
+};
 
-export function useToday(): string | null {
+export const useToday = (): string | null => {
   return useSyncExternalStore<string | null>(
     subscribeToToday,
     getToday,
     unknownOnServer,
   );
-}
+};
 
 // The answers for one screen, or null while they load. If it is too early for
 // this screen, it also gives null and moves the person to the right one.
-export function useAnswersFor(screen: Screen): Answers | null {
+export const useAnswersFor = (screen: Screen): Answers | null => {
   const router = useRouter();
   const answers = useAnswers();
   const redirectTo =
@@ -126,4 +126,4 @@ export function useAnswersFor(screen: Screen): Answers | null {
   }, [redirectTo, router]);
 
   return redirectTo === null ? answers : null;
-}
+};

@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/components/button";
+import { Button } from "@/components/Button/Button";
 import { clearAnswers, useAnswersFor } from "@/lib/use-answers";
 
-export function SavedAnswers() {
+export const SavedAnswers = () => {
   // Once the answers are cleared, this also sends the person back to /rate.
-  const answers = useAnswersFor("/account");
+  const answers = useAnswersFor("/calendar");
 
   if (answers === null) return null;
 
@@ -14,4 +14,4 @@ export function SavedAnswers() {
       <Button onClick={clearAnswers}>Clear my answers</Button>
     </div>
   );
-}
+};
