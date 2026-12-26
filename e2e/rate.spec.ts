@@ -4,7 +4,7 @@ test("someone can go from the home page to rating their life", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Rate my life" }).click();
+  await page.getByRole("link", { name: "Set my goals" }).click();
 
   await expect(page).toHaveURL("/rate");
   await expect(

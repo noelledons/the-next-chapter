@@ -162,7 +162,7 @@ describe("the first unfinished screen", () => {
     ["/focus", { focus: ["finances"] }],
     ["/goals", { goals: { finances: "Save more", wellbeing: "  " } }],
     ["/start", { startDate: null }],
-    ["/account", {}],
+    ["/calendar", {}],
   ])("is %s", (screen, change) => {
     expect(firstUnfinishedScreen({ ...finished, ...change })).toBe(screen);
   });

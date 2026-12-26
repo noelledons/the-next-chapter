@@ -9,13 +9,13 @@ type ToggleCardProps = {
 };
 
 // A button that stays on or off. aria-pressed tells screen readers which it is.
-export function ToggleCard({
+export const ToggleCard = ({
   pressed,
   onClick,
   className,
   describedBy,
   children,
-}: ToggleCardProps) {
+}: ToggleCardProps) => {
   return (
     <button
       type="button"
@@ -31,4 +31,4 @@ export function ToggleCard({
       {children}
     </button>
   );
-}
+};

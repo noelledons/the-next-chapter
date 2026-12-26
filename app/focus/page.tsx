@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { FocusPicker } from "@/components/focus-picker";
-import { SetupScreen } from "@/components/setup-screen";
+import { FocusPicker } from "@/components/FocusPicker/FocusPicker";
+import { SetupScreen } from "@/components/SetupScreen/SetupScreen";
 
 const heading = "Pick two areas to focus on";
 
 export const metadata: Metadata = { title: heading };
 
-export default function FocusPage() {
+const Focus = () => {
   return (
     <SetupScreen
       step={2}
@@ -16,4 +16,6 @@ export default function FocusPage() {
       <FocusPicker />
     </SetupScreen>
   );
-}
+};
+
+export default Focus;

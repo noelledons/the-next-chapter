@@ -9,7 +9,7 @@ type ButtonProps = {
 };
 
 // For actions that do something first, such as checking or saving answers.
-export function Button({ onClick, children }: ButtonProps) {
+export const Button = ({ onClick, children }: ButtonProps) => {
   return (
     <button
       type="button"
@@ -19,4 +19,4 @@ export function Button({ onClick, children }: ButtonProps) {
       {children}
     </button>
   );
-}
+};

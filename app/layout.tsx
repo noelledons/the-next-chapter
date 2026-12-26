@@ -20,13 +20,15 @@ export const metadata: Metadata = {
     template: "%s | The Next Chapter",
   },
   description:
-    "Rate how life is going, choose two areas to grow in, and lay the foundations one day at a time for 30 days.",
+    "Find direction when life feels unclear. Look at five areas of your life, choose two to grow in, and take one small step a day for 30 days.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <html lang="en-GB" className={`${gloock.variable} ${figtree.variable}`}>
       <body>{children}</body>
     </html>
   );
-}
+};
+
+export default RootLayout;

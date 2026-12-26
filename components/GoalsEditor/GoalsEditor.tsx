@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { flushSync } from "react-dom";
-import { Button } from "@/components/button";
-import { Problem } from "@/components/problem";
+import { Button } from "@/components/Button/Button";
+import { Problem } from "@/components/Problem/Problem";
 import {
   GOAL_MAX_LENGTH,
   isGoalFinished,
@@ -21,13 +21,13 @@ const nameInSentence = (area: Area) =>
   area.name.toLowerCase().replace("&", "and");
 
 // Removes the spaces at the start and end of each goal.
-function trimGoals(answers: Answers): Answers {
+const trimGoals = (answers: Answers): Answers => {
   const goals = { ...answers.goals };
   for (const id of answers.focus) goals[id] = goals[id]?.trim();
   return { ...answers, goals };
-}
+};
 
-export function GoalsEditor() {
+export const GoalsEditor = () => {
   const router = useRouter();
   const answers = useAnswersFor("/goals");
   const [triedToContinue, setTriedToContinue] = useState(false);
@@ -39,7 +39,7 @@ export function GoalsEditor() {
     focus.includes(area.id),
   );
 
-  function handleContinue() {
+  const handleContinue = () => {
     const firstMissing = chosenAreas.find(
       (area) => !isGoalFinished(goals[area.id]),
     );
@@ -51,7 +51,7 @@ export function GoalsEditor() {
     setTriedToContinue(false);
     updateAnswers(trimGoals);
     router.push("/start");
-  }
+  };
 
   return (
     <>
@@ -77,7 +77,7 @@ export function GoalsEditor() {
       </div>
     </>
   );
-}
+};
 
 type GoalFieldProps = {
   area: Area;
@@ -87,13 +87,13 @@ type GoalFieldProps = {
   onChange: (goal: string) => void;
 };
 
-function GoalField({
+const GoalField = ({
   area,
   score,
   goal,
   showProblem,
   onChange,
-}: GoalFieldProps) {
+}: GoalFieldProps) => {
   const fieldId = goalFieldId(area.id);
   const problemId = `${fieldId}-problem`;
 
@@ -124,4 +124,4 @@ function GoalField({
       />
     </section>
   );
-}
+};

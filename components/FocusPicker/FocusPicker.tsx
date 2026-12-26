@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { Button } from "@/components/button";
-import { Problem } from "@/components/problem";
-import { ToggleCard } from "@/components/toggle-card";
+import { Button } from "@/components/Button/Button";
+import { Problem } from "@/components/Problem/Problem";
+import { ToggleCard } from "@/components/ToggleCard/ToggleCard";
 import {
   FOCUS_COUNT,
   keepChosenGoals,
@@ -16,7 +16,7 @@ import { updateAnswers, useAnswersFor } from "@/lib/use-answers";
 
 const PROBLEM_ID = "focus-problem";
 
-export function FocusPicker() {
+export const FocusPicker = () => {
   const router = useRouter();
   const answers = useAnswersFor("/focus");
   const listRef = useRef<HTMLDivElement>(null);
@@ -28,7 +28,7 @@ export function FocusPicker() {
   const missing = FOCUS_COUNT - focus.length;
   const showProblem = triedToContinue && missing > 0;
 
-  function handleContinue() {
+  const handleContinue = () => {
     if (missing > 0) {
       // flushSync puts the message on the page before focus moves, so a screen
       // reader finds it when it reads out the button.
@@ -41,7 +41,7 @@ export function FocusPicker() {
     setTriedToContinue(false);
     updateAnswers(keepChosenGoals);
     router.push("/goals");
-  }
+  };
 
   return (
     <>
@@ -86,9 +86,9 @@ export function FocusPicker() {
       </div>
     </>
   );
-}
+};
 
-function ScoreBar({ score, pressed }: { score: number; pressed: boolean }) {
+const ScoreBar = ({ score, pressed }: { score: number; pressed: boolean }) => {
   return (
     <span
       aria-hidden="true"
@@ -104,4 +104,4 @@ function ScoreBar({ score, pressed }: { score: number; pressed: boolean }) {
       />
     </span>
   );
-}
+};

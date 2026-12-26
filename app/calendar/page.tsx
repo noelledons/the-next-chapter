@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { SavedAnswers } from "@/components/saved-answers";
-import { SetupScreen } from "@/components/setup-screen";
+import { SavedAnswers } from "@/components/SavedAnswers/SavedAnswers";
+import { SetupScreen } from "@/components/SetupScreen/SetupScreen";
 
 const heading = "Your answers are saved on this device";
 
 export const metadata: Metadata = { title: heading };
 
-export default function AccountPage() {
+const Calendar = () => {
   return (
     <SetupScreen heading={heading}>
       <SavedAnswers />
     </SetupScreen>
   );
-}
+};
+
+export default Calendar;

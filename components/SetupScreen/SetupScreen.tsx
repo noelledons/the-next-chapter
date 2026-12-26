@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { Header } from "@/components/header";
-import { Progress, type Step } from "@/components/progress";
+import { Header } from "@/components/Header/Header";
+import { Progress, type Step } from "@/components/Progress/Progress";
 
 type SetupScreenProps = {
   heading: string;
@@ -10,12 +10,12 @@ type SetupScreenProps = {
 };
 
 // The shared frame for every screen on a white background.
-export function SetupScreen({
+export const SetupScreen = ({
   heading,
   text,
   step,
   children,
-}: SetupScreenProps) {
+}: SetupScreenProps) => {
   return (
     <>
       <Header>{step ? <Progress current={step} /> : null}</Header>
@@ -32,4 +32,4 @@ export function SetupScreen({
       </main>
     </>
   );
-}
+};

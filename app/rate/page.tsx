@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { ScoreSliders } from "@/components/score-sliders";
-import { SetupScreen } from "@/components/setup-screen";
+import { ScoreSliders } from "@/components/ScoreSliders/ScoreSliders";
+import { SetupScreen } from "@/components/SetupScreen/SetupScreen";
 
 const heading = "How is each part of your life going?";
 
 export const metadata: Metadata = { title: heading };
 
-export default function RatePage() {
+const Rate = () => {
   return (
     <SetupScreen
       step={1}
@@ -16,4 +16,6 @@ export default function RatePage() {
       <ScoreSliders />
     </SetupScreen>
   );
-}
+};
+
+export default Rate;

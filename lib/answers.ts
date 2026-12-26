@@ -28,7 +28,7 @@ const dateSchema = z.iso.date();
 
 // A finished set of answers. `today` is passed in because it depends on where
 // the person is, and the server's own date may be different.
-export function finishedAnswersSchema(today: string) {
+export const finishedAnswersSchema = (today: string) => {
   return z
     .object({
       scores: scoresSchema,
@@ -43,7 +43,7 @@ export function finishedAnswersSchema(today: string) {
       message: "Each chosen area needs a goal",
       path: ["goals"],
     });
-}
+};
 
 // Answers that may be half finished, as kept in the browser. If one part is not
 // valid, .catch() replaces only that part and keeps the rest.
@@ -66,7 +66,7 @@ export const EMPTY_ANSWERS: Answers = {
   startDate: null,
 };
 
-export function parseSavedAnswers(saved: string | null): Answers {
+export const parseSavedAnswers = (saved: string | null): Answers => {
   if (saved === null) return EMPTY_ANSWERS;
   try {
     const result = savedAnswersSchema.safeParse(JSON.parse(saved));
@@ -74,56 +74,56 @@ export function parseSavedAnswers(saved: string | null): Answers {
   } catch {
     return EMPTY_ANSWERS; // not JSON
   }
-}
+};
 
 // Lowest score first. sort() leaves equal scores in their original order.
-export function sortByScore(scores: Scores): Area[] {
+export const sortByScore = (scores: Scores): Area[] => {
   return [...AREAS].sort((a, b) => scores[a.id] - scores[b.id]);
-}
+};
 
 // Removes a chosen area, or adds a new one if there is still room.
-export function toggleFocus(focus: AreaId[], id: AreaId): AreaId[] {
+export const toggleFocus = (focus: AreaId[], id: AreaId): AreaId[] => {
   if (focus.includes(id)) return focus.filter((chosen) => chosen !== id);
   if (focus.length >= FOCUS_COUNT) return focus;
   return [...focus, id];
-}
+};
 
 // Drops the goals of areas that are no longer chosen.
-export function keepChosenGoals(answers: Answers): Answers {
+export const keepChosenGoals = (answers: Answers): Answers => {
   const goals: Answers["goals"] = {};
   for (const id of answers.focus) {
     if (answers.goals[id] !== undefined) goals[id] = answers.goals[id];
   }
   return { ...answers, goals };
-}
+};
 
-export function isGoalFinished(goal: string | undefined): boolean {
+export const isGoalFinished = (goal: string | undefined): boolean => {
   return goalSchema.safeParse(goal).success;
-}
+};
 
 export const SCREENS = [
   "/rate",
   "/focus",
   "/goals",
   "/start",
-  "/account",
+  "/calendar",
 ] as const;
 
 export type Screen = (typeof SCREENS)[number];
 
 // The furthest screen someone may open: the first one that is not finished.
-export function firstUnfinishedScreen(answers: Answers): Screen {
+export const firstUnfinishedScreen = (answers: Answers): Screen => {
   if (answers.scores === null) return "/rate";
   if (!focusSchema.safeParse(answers.focus).success) return "/focus";
   if (!answers.focus.every((id) => isGoalFinished(answers.goals[id]))) {
     return "/goals";
   }
   if (answers.startDate === null) return "/start";
-  return "/account";
-}
+  return "/calendar";
+};
 
-export function isTooEarly(screen: Screen, answers: Answers): boolean {
+export const isTooEarly = (screen: Screen, answers: Answers): boolean => {
   return (
     SCREENS.indexOf(screen) > SCREENS.indexOf(firstUnfinishedScreen(answers))
   );
-}
+};

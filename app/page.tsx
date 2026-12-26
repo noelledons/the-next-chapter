@@ -1,7 +1,6 @@
-import Link from "next/link";
-import { ButtonLink } from "@/components/button-link";
-import { Header } from "@/components/header";
-import { PathIllustration } from "@/components/path-illustration";
+import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
+import { Header } from "@/components/Header/Header";
+import { PathIllustration } from "@/components/PathIllustration/PathIllustration";
 import { AREAS } from "@/lib/areas";
 
 const HOW_IT_WORKS = [
@@ -19,18 +18,11 @@ const HOW_IT_WORKS = [
   },
 ];
 
-export default function HomePage() {
+const Home = () => {
   return (
     <>
       <div className="bg-pink">
-        <Header>
-          <Link
-            href="/account"
-            className="inline-flex min-h-11 items-center text-[16px] font-semibold text-burgundy-dark underline underline-offset-4 hover:decoration-2"
-          >
-            Log in
-          </Link>
-        </Header>
+        <Header />
       </div>
 
       <main>
@@ -38,13 +30,19 @@ export default function HomePage() {
           <div className="page-gutter pt-5 pb-7 lg:flex lg:h-[520px] lg:items-center lg:pt-8 lg:pb-0">
             <div className="flex flex-col items-start gap-5 lg:w-1/2 lg:pr-10">
               <h1 className="font-display text-page-heading text-balance text-burgundy-dark">
-                Know what you need to do next
+                You can feel unsure and still move forward
               </h1>
               <p className="max-w-[60ch]">
-                Rate how life is going, choose two areas to grow in, and lay the
-                foundations one day at a time for 30 days.
+                The Next Chapter helps you find direction when life feels
+                unclear. Take an honest look at five areas of your life, choose
+                the two that matter most right now, and say how you want to
+                grow.
               </p>
-              <ButtonLink href="/rate">Rate my life</ButtonLink>
+              <p className="max-w-[60ch]">
+                From there, it is one small step a day for 30 days. You do not
+                need to have it all worked out to begin.
+              </p>
+              <ButtonLink href="/rate">Set my goals</ButtonLink>
             </div>
           </div>
 
@@ -86,4 +84,6 @@ export default function HomePage() {
       </main>
     </>
   );
-}
+};
+
+export default Home;

@@ -2,7 +2,7 @@ const STEPS = [1, 2, 3, 4] as const;
 
 export type Step = (typeof STEPS)[number];
 
-export function Progress({ current }: { current: Step }) {
+export const Progress = ({ current }: { current: Step }) => {
   return (
     <div className="flex items-center gap-3">
       {/* Hidden from screen readers, because the text beside it says the same thing. */}
@@ -21,4 +21,4 @@ export function Progress({ current }: { current: Step }) {
       </p>
     </div>
   );
-}
+};

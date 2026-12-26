@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/button";
+import { Button } from "@/components/Button/Button";
 import type { Scores } from "@/lib/answers";
 import { AREAS, type Area } from "@/lib/areas";
 import { updateAnswers, useAnswers } from "@/lib/use-answers";
@@ -14,14 +14,14 @@ const START_SCORES: Scores = {
   finances: 5,
 };
 
-export function ScoreSliders() {
+export const ScoreSliders = () => {
   const router = useRouter();
   // Until something is saved, every slider starts at 5.
   const scores = useAnswers()?.scores ?? START_SCORES;
 
-  function saveScores(newScores: Scores) {
+  const saveScores = (newScores: Scores) => {
     updateAnswers((current) => ({ ...current, scores: newScores }));
-  }
+  };
 
   return (
     <>
@@ -48,7 +48,7 @@ export function ScoreSliders() {
       </div>
     </>
   );
-}
+};
 
 type ScoreRowProps = {
   area: Area;
@@ -56,7 +56,7 @@ type ScoreRowProps = {
   onChange: (score: number) => void;
 };
 
-function ScoreRow({ area, score, onChange }: ScoreRowProps) {
+const ScoreRow = ({ area, score, onChange }: ScoreRowProps) => {
   const sliderId = `score-${area.id}`;
   const descriptionId = `${sliderId}-description`;
 
@@ -105,4 +105,4 @@ function ScoreRow({ area, score, onChange }: ScoreRowProps) {
       </div>
     </div>
   );
-}
+};

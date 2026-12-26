@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { GoalsEditor } from "@/components/goals-editor";
-import { SetupScreen } from "@/components/setup-screen";
+import { GoalsEditor } from "@/components/GoalsEditor/GoalsEditor";
+import { SetupScreen } from "@/components/SetupScreen/SetupScreen";
 
 const heading = "How do you want to grow?";
 
 export const metadata: Metadata = { title: heading };
 
-export default function GoalsPage() {
+const Goals = () => {
   return (
     <SetupScreen
       step={3}
@@ -16,4 +16,6 @@ export default function GoalsPage() {
       <GoalsEditor />
     </SetupScreen>
   );
-}
+};
+
+export default Goals;

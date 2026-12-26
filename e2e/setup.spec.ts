@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-01-04T09:00:00Z"));
 });
 
-async function rateAndPick(page: Page) {
+const rateAndPick = async (page: Page) => {
   await page.goto("/rate");
   await page.getByRole("slider", { name: "Finances" }).fill("3");
   await page.getByRole("slider", { name: "Wellbeing" }).fill("4");
@@ -26,14 +26,14 @@ async function rateAndPick(page: Page) {
   await button(page, /Wellbeing/).click();
   await button(page, "Continue").click();
   await expect(page).toHaveURL("/goals");
-}
+};
 
-async function writeGoalsAndContinue(page: Page) {
+const writeGoalsAndContinue = async (page: Page) => {
   await financesBox(page).fill(FINANCES_GOAL);
   await wellbeingBox(page).fill(WELLBEING_GOAL);
   await button(page, "Continue").click();
   await expect(page).toHaveURL("/start");
-}
+};
 
 test("someone completes the whole journey and refreshes halfway", async ({
   page,
@@ -44,7 +44,7 @@ test("someone completes the whole journey and refreshes halfway", async ({
   });
 
   await page.goto("/");
-  await page.getByRole("link", { name: "Rate my life" }).click();
+  await page.getByRole("link", { name: "Set my goals" }).click();
   await page.getByRole("slider", { name: "Finances" }).fill("3");
   await page.getByRole("slider", { name: "Wellbeing" }).fill("4");
   await button(page, "Choose my two areas").click();
@@ -89,7 +89,7 @@ test("someone completes the whole journey and refreshes halfway", async ({
   await expect(day1).toHaveText("Day 1 is Tuesday 5 January.");
   await button(page, "Create my calendar").click();
 
-  await expect(page).toHaveURL("/account");
+  await expect(page).toHaveURL("/calendar");
   await expect(
     heading(page, "Your answers are saved on this device"),
   ).toBeVisible();
@@ -109,13 +109,13 @@ test("someone completes the whole journey and refreshes halfway", async ({
 test("skipping ahead leads to the first unfinished screen", async ({
   page,
 }) => {
-  for (const path of ["/focus", "/goals", "/start", "/account"]) {
+  for (const path of ["/focus", "/goals", "/start", "/calendar"]) {
     await page.goto(path);
     await expect(page).toHaveURL("/rate");
   }
 
   await rateAndPick(page);
-  for (const path of ["/start", "/account"]) {
+  for (const path of ["/start", "/calendar"]) {
     await page.goto(path);
     await expect(page).toHaveURL("/goals");
   }
